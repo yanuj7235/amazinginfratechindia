@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazing Infratech India · Premium Infra</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fafbfc;
+            color: #1e293b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* modern glassmorphism + gradients */
+        header {
+            background: linear-gradient(135deg, #0b2b5c 0%, #1a4a8b 100%);
+            color: white;
+            padding: 1.8rem 2rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 20, 50, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(2px);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            font-size: 1rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        /* premium navigation — subtle, clean */
+        nav {
+            background: white;
+            padding: 0.9rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        nav a {
+            margin: 0 1.2rem;
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 2.5px;
+            bottom: -6px;
+            left: 0;
+            background: #f3b33d;
+            transition: 0.2s ease;
+        }
+
+        nav a:hover {
+            color: #0b2b5c;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* hero - premium dark */
+        .hero {
+            background: linear-gradient(145deg, #0a2a4e, #133e6f);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            margin-bottom: 1.5rem;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .hero h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 4px;
+            background: #f3b33d;
+            margin-top: 0.5rem;
+            border-radius: 4px;
+        }
+
+        /* about card style */
+        #about p {
+            background: white;
+            padding: 2rem 2.5rem;
+            border-radius: 28px;
+            box-shadow: 0 25px 40px -18px rgba(0, 32, 64, 0.2);
+            font-size: 1.2rem;
+            line-height: 1.7;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            color: #1e2b3c;
+        }
+
+        /* services grid premium cards */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.2rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2.2rem 1.8rem;
+            border-radius: 32px;
+            box-shadow: 0 15px 30px -12px rgba(0, 20, 40, 0.15);
+            text-align: left;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            backdrop-filter: blur(2px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 45px -15px #0a3d9170;
+            border-color: #ffc10730;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: #0a3d91;
+            font-weight: 700;
+            font-size: 1.7rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card h3 i {
+            color: #f3b33d;
+            font-size: 2rem;
+        }
+
+        .card p {
+            color: #334155;
+            font-weight: 400;
+        }
+
+        /* contact area with form + details */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            background: white;
+            border-radius: 40px;
+            padding: 2.5rem;
+            box-shadow: 0 30px 45px -20px rgba(0, 40, 80, 0.25);
+            border: 1px solid #fff3d1;
+        }
+
+        .company-details i {
+            width: 28px;
+            color: #f3b33d;
+            font-size: 1.3rem;
+        }
+
+        .company-details p {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+
+        .company-details strong {
+            font-weight: 700;
+            color: #0b2b5c;
+        }
+
+        .premium-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: #1e3a6b;
+            letter-spacing: 0.3px;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            padding: 14px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 24px;
+            font-size: 1rem;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: #f3b33d;
+            outline: none;
+            box-shadow: 0 0 0 4px #ffc10720;
+            background: white;
+        }
+
+        .btn-gold {
+            background: linear-gradient(145deg, #f3b33d, #f9c66f);
+            border: none;
+            padding: 16px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0a2a4e;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 10px 18px -8px #f3b33d70;
+            border: 1px solid #ffe4a2;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-gold i {
+            font-size: 1.3rem;
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(145deg, #f9c66f, #f3b33d);
+            transform: scale(1.02);
+            box-shadow: 0 18px 25px -10px #b57c1e;
+        }
+
+        footer {
+            background: #0f2c4e;
+            color: #d1e0f0;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 1rem;
+            border-top: 3px solid #f3b33d;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* small tweaks */
+        .gold-border {
+            border-left: 4px solid #f3b33d;
+            padding-left: 1rem;
+        }
+
+        @media (max-width: 800px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h2 {
+                font-size: 2.3rem;
+            }
+
+            nav a {
+                margin: 0 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>AMAZING INFRATECH INDIA</h1>
+        <p>PEB & Infra Solutions · Built with trust</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="hero">
+        <h2>Quality Work · Timely Delivery</h2>
+        <p>Your trusted infrastructure partner since establishment</p>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Us</h2>
+        <p>Amazing Infratech India delivers high‑quality PEB buildings, structural steel, and civil construction. We
+            blend modern engineering with experienced craftsmanship — ensuring every project stands strong. Based in
+            Kushinagar, we serve industrial and commercial clients with transparency and precision.</p>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Our Expertise</h2>
+        <div class="services">
+            <div class="card">
+                <h3><i class="fas fa-building"></i> PEB Building</h3>
+                <p>Pre-engineered buildings tailored for warehouses, factories, and commercial complexes – speed and
+                    durability guaranteed.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-hard-hat"></i> Steel Structure</h3>
+                <p>Design, fabrication, and installation of robust steel frames for industrial sheds, mezzanines, and
+                    high‑rise supports.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-tractor"></i> Civil Construction</h3>
+                <p>End-to-end civil work – site development, foundations, RCC structures, and finishing with skilled
+                    workforce.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Connect with us</h2>
+        <div class="contact-grid">
+            <!-- left side: company details -->
+            <div class="company-details">
+                <p><i class="fas fa-user-tie"></i> <strong>Proprietor:</strong> Amit Kumar Yadav</p>
+                <p><i class="fas fa-map-pin"></i> <strong>Address:</strong> Village Kanti, Padrauna, Near JDS
+                    International School, Kushinagar, UP - 274304</p>
+                <p><i class="fas fa-phone-alt"></i> <strong>Mobile:</strong> 9871703027 | 9548537272</p>
+                <p><i class="fas fa-envelope"></i> <strong>Email:</strong> kumaryadavamit029@gmail.com</p>
+                <p><i class="fas fa-file-invoice"></i> <strong>GSTIN:</strong> 09AQXPY3595k1ZE</p>
+                <div style="margin-top: 2rem; background: #fef7e9; padding: 1.5rem; border-radius: 24px;">
+                    <p style="font-weight: 500; margin: 0 0 0.5rem 0;"><i class="fas fa-clock"></i> Office hours: 9 AM –
+                        7 PM (Mon–Sat)</p>
+                    <p style="margin: 0;">↗️ Quick response on WhatsApp</p>
+                </div>
+            </div>
+
+            <!-- right side: contact form (WhatsApp integrated) -->
+            <div>
+                <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem; color:#0b2b5c;">Send enquiry <i
+                        class="fas fa-paper-plane" style="color:#f3b33d;"></i></h3>
+                <form id="whatsappForm" class="premium-form">
+                    <div class="input-group">
+                        <label><i class="far fa-user"></i> Your name</label>
+                        <input type="text" id="name" placeholder="e.g. Rajesh Kumar" required>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="far fa-comment"></i> Message / project detail</label>
+                        <textarea id="message" rows="3" placeholder="I need PEB for warehouse..." required></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fab fa-whatsapp"></i> Your WhatsApp number (with country code)</label>
+                        <input type="tel" id="phone" placeholder="e.g. 919871703027" value="91" required>
+                    </div>
+                    <button type="submit" class="btn-gold"><i class="fab fa-whatsapp"></i> Send to WhatsApp</button>
+                    <p style="font-size: 0.8rem; margin-top: 1rem; color:#4a5a72;"><i class="fas fa-lock"></i> Details
+                        go directly to our WhatsApp – no storage on server</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Amazing Infratech India · All rights reserved · Built with <i class="fas fa-heart"
+                style="color:#f3b33d;"></i> in Kushinagar</p>
+    </footer>
+
+    <script>
+        document.getElementById('whatsappForm').addEventListener('submit', function (e) {
+            e.preventDefault();  // stop page reload
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const message = document.getElementById('message').value.trim();
+            let phone = document.getElementById('phone').value.trim();
+
+            // Basic validation
+            if (!name || !message || !phone) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // remove any non-digit characters from phone (keep only numbers)
+            phone = phone.replace(/\D/g, '');
+
+            // if phone doesn't start with country code, assume India (91) and prepend
+            // (optional smart handling, but we already set "91" placeholder)
+            if (!phone.startsWith('91') && phone.length === 10) {
+                phone = '91' + phone;
+            }
+
+            // construct WhatsApp message
+            const whatsappMessage = `🏗️ *New enquiry from website*%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Message:* ${encodeURIComponent(message)}%0A*Phone:* ${phone}`;
+
+            // target phone numbers (use both numbers comma separated? whatsapp accepts only one. we'll send to first contact number)
+            // we use 919871703027 (without +)
+            const targetNumber = '919871703027';  // 9871703027 with India code
+
+            // open whatsapp send url
+            const whatsappUrl = `https://wa.me/${targetNumber}?text=${whatsappMessage}`;
+
+            // open in new tab
+            window.open(whatsappUrl, '_blank');
+
+            // optional: small success indication
+            alert('✔️ Redirecting to WhatsApp. If not open, check WhatsApp web/app.');
+        });
+    </script>
+
+</body>
+
+</html>
